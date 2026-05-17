@@ -1,0 +1,86 @@
+---
+layout: layouts/base.njk
+---
+{% set t = tool %}
+<article class="tool" data-tool="{{ t.id }}">
+  <script type="application/ld+json">{{ t | toolLd(page.url | absUrl(site.url)) | jsonld | safe }}</script>
+
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Calculators</a> › <span>{{ t.category }}</span></nav>
+  <h1>{{ t.name }}</h1>
+
+  <section class="widget" aria-label="{{ t.name }}">
+    <form id="calc-form" novalidate>
+      <div class="fields">
+      {% for f in t.inputs %}
+        <div class="field">
+          <label for="in-{{ f.id }}">{{ f.label }}{% if f.suffix %} <span class="unit">({{ f.suffix }})</span>{% endif %}</label>
+          <input id="in-{{ f.id }}" name="{{ f.id }}" type="number"
+                 value="{{ f.default }}"
+                 {% if f.min is defined %}min="{{ f.min }}"{% endif %}
+                 {% if f.max is defined %}max="{{ f.max }}"{% endif %}
+                 step="{{ f.step or 'any' }}" inputmode="decimal">
+          {% if f.help %}<p class="help">{{ f.help }}</p>{% endif %}
+        </div>
+      {% endfor %}
+      </div>
+    </form>
+    <div class="results" id="calc-results" aria-live="polite">
+      {% for o in t.outputs %}
+        <div class="result" data-out="{{ o.id }}">
+          <span class="result-label">{{ o.label }}</span>
+          <span class="result-value" id="out-{{ o.id }}">—</span>
+          {% if o.help %}<span class="result-help">{{ o.help }}</span>{% endif %}
+        </div>
+      {% endfor %}
+      <p class="nojs">Enable JavaScript to calculate instantly. The full method is explained below, so the page is useful either way.</p>
+    </div>
+  </section>
+
+  <script type="application/json" id="tool-config">{{ { "id": t.id, "inputs": t.inputs, "outputs": t.outputs } | jsonld | safe }}</script>
+  <script type="module" src="/js/tool-runtime.js"></script>
+
+  <section class="prose">
+    {{ t.intro | safe }}
+
+    <h2>How this calculator works</h2>
+    {{ t.howItWorks | safe }}
+
+    <h2>Worked example</h2>
+    {{ t.example | safe }}
+
+    <h2>Assumptions &amp; limits</h2>
+    {{ t.assumptions | safe }}
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+    {% for f in t.faq %}
+      <details><summary>{{ f.q }}</summary><div>{{ f.a }}</div></details>
+    {% endfor %}
+    </div>
+  </section>
+
+  {% set affLinks = t.affiliate | resolveAff %}
+  {% if affLinks.length %}
+  <aside class="affiliate">
+    <h2>Helpful tools</h2>
+    <ul>
+    {% for a in affLinks %}
+      <li><a href="{{ a.url }}" rel="sponsored nofollow noopener" target="_blank">{{ a.label }}</a> — <span class="muted">{{ a.note }}</span></li>
+    {% endfor %}
+    </ul>
+    <p class="muted small">{{ site.affiliateDisclosure }}</p>
+  </aside>
+  {% endif %}
+
+  {% set rel = liveTools | byIds(t.related) %}
+  {% if rel.length %}
+  <nav class="related" aria-label="Related calculators">
+    <h2>Related calculators</h2>
+    <ul>
+    {% for lt in rel %}
+      <li><a href="/tools/{{ lt.id }}/">{{ lt.name }}</a></li>
+    {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+</article>

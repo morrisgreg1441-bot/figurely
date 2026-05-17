@@ -1,0 +1,33 @@
+// Site-wide configuration. Everything brand/identity/monetisation related is
+// driven by environment variables with safe placeholder fallbacks, so the site
+// builds cleanly BEFORE the operator has chosen a domain or been approved for
+// AdSense. Nothing here hardcodes an unverified brand (same discipline applied
+// to the prior venture's domain choice).
+
+const env = process.env;
+
+export default {
+  // Operator sets SITE_NAME + SITE_URL when they buy/verify the domain.
+  name: env.SITE_NAME || "Toolforge",
+  // Working placeholder URL; replaced via env at deploy time.
+  url: (env.SITE_URL || "https://example.invalid").replace(/\/+$/, ""),
+  tagline: env.SITE_TAGLINE || "Free calculators for running a small business.",
+  description:
+    env.SITE_DESCRIPTION ||
+    "Fast, accurate, free calculators for UK small-business owners and freelancers — break-even, margins, pricing, cash flow and more. No sign-up.",
+  locale: "en-GB",
+
+  // AdSense: only rendered when a real publisher id is present. An empty/partial
+  // tag would fail review and look broken, so absence is the correct default.
+  adsenseClient: env.ADSENSE_CLIENT || "",
+
+  // IndexNow key (also written to /<key>.txt by the static asset). Set in CI.
+  indexNowKey: env.INDEXNOW_KEY || "",
+
+  // Build metadata.
+  buildDate: new Date().toISOString(),
+
+  // Generic affiliate disclosure (FTC/ASA-safe) shown wherever affiliate links appear.
+  affiliateDisclosure:
+    "Some links are affiliate links: if you sign up we may earn a commission at no extra cost to you. We only suggest tools relevant to the calculation.",
+};

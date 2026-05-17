@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+title: "Free Small-Business Calculators"
+eleventyComputed:
+  seoTitle: "Free UK Small-Business Calculators — {{ site.name }}"
+  seoDescription: "{{ site.description }}"
+---
+<div class="hero">
+  <h1>{{ site.name }}</h1>
+  <p class="lede">{{ site.tagline }} Every calculator is free, instant, needs no sign-up, and explains its method so you can trust the number.</p>
+</div>
+
+{% if liveTools.length %}
+{% for g in liveTools | groupBy('category') %}
+<section class="cat">
+  <h2>{{ g.key }}</h2>
+  <ul class="tool-list">
+  {% for t in g.items %}
+    <li><a href="/tools/{{ t.id }}/"><strong>{{ t.name }}</strong><span>{{ t.seoDescription }}</span></a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% else %}
+<p>Calculators are being prepared and will appear here as each one is completed and quality-checked.</p>
+{% endif %}
+
+<section class="prose">
+  <h2>Why these calculators</h2>
+  <p>Most online business calculators are either oversimplified, hidden behind a sign-up, or wrapped in so much filler you can't tell whether the maths is right. {{ site.name }} does the opposite: each tool runs entirely in your browser (your figures never leave your device), returns the answer instantly, and shows the exact formula and a worked example underneath so you can sanity-check it. They're built for UK small-business owners, freelancers and side-hustlers who need a quick, trustworthy number to make a decision — not a finance degree.</p>
+</section>

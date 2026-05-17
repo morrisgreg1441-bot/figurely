@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seoTitle or title }} · {{ site.name }}</title>
+<meta name="description" content="{{ seoDescription or site.description }}">
+<link rel="canonical" href="{{ (page.url) | absUrl(site.url) }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ seoTitle or title }}">
+<meta property="og:description" content="{{ seoDescription or site.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ (page.url) | absUrl(site.url) }}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/css/main.css">
+{% if site.adsenseClient %}<script async crossorigin="anonymous"
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsenseClient }}"></script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include "partials/header.njk" %}
+<main id="main">
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+</body>
+</html>

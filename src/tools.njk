@@ -1,0 +1,12 @@
+---
+pagination:
+  data: liveTools
+  size: 1
+  alias: tool
+permalink: "/tools/{{ tool.id }}/"
+layout: layouts/tool.njk
+eleventyComputed:
+  title: "{{ tool.name | safe }}"
+  seoTitle: "{{ tool.seoTitle | safe }}"
+  seoDescription: "{{ tool.seoDescription | safe }}"
+---

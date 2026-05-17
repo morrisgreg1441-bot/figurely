@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+---
+<article class="prose page">
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": title,
+    "description": (seoDescription or site.description),
+    "datePublished": (date | isoDate),
+    "dateModified": (date | isoDate),
+    "author": { "@type": "Organization", "name": site.name },
+    "publisher": { "@type": "Organization", "name": site.name },
+    "mainEntityOfPage": (page.url | absUrl(site.url))
+  } | jsonld | safe }}</script>
+  <h1>{{ title }}</h1>
+  {{ content | safe }}
+</article>

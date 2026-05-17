@@ -1,0 +1,21 @@
+{
+  "name": "toolforge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Passive, agent-built site of free interactive UK small-business calculators.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('_site',{recursive:true,force:true})\"",
+    "build": "npm run clean && eleventy",
+    "serve": "eleventy --serve",
+    "test": "node --test",
+    "quality-gate": "node scripts/quality-gate.mjs",
+    "ci": "npm run build && npm run test && npm run quality-gate"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

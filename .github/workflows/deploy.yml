@@ -1,0 +1,66 @@
+name: build-test-deploy
+
+# Triggers: every push to main, manual runs, and a weekly rebuild so future
+# automated data/content refreshes go live without human action.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1" # Mondays 04:17 UTC
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          SITE_NAME: ${{ secrets.SITE_NAME }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          SITE_TAGLINE: ${{ secrets.SITE_TAGLINE }}
+          SITE_DESCRIPTION: ${{ secrets.SITE_DESCRIPTION }}
+          ADSENSE_CLIENT: ${{ secrets.ADSENSE_CLIENT }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          AFF_ACCOUNTING_URL: ${{ secrets.AFF_ACCOUNTING_URL }}
+        run: npm run build
+
+      # Calculator math is verified BEFORE anything can ship.
+      - name: Unit tests (tool math)
+        run: npm test
+
+      # Hard gate: thin/duplicate pages fail the job and block the deploy.
+      - name: Quality gate
+        run: npm run quality-gate
+
+      # Serve the IndexNow key file at /<key>.txt (required by the protocol).
+      - name: Write IndexNow key file
+        if: ${{ secrets.INDEXNOW_KEY != '' }}
+        run: printf '%s' "${{ secrets.INDEXNOW_KEY }}" > "_site/${{ secrets.INDEXNOW_KEY }}.txt"
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=${{ secrets.CLOUDFLARE_PROJECT || 'toolforge' }} --branch=main
+
+      # Notify search engines of new/updated URLs (Bing/Yandex et al.).
+      - name: IndexNow submit
+        if: ${{ secrets.INDEXNOW_KEY != '' && secrets.SITE_URL != '' }}
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: node scripts/indexnow.mjs

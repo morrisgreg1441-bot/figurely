@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+title: "Guides"
+permalink: "/guides/"
+seoTitle: "Small-Business Money Guides"
+eleventyComputed:
+  seoDescription: "Plain-English guides to the numbers behind running a small business — pricing, margins, cash flow and more."
+---
+<article class="prose">
+  <h1>Guides</h1>
+  <p>Plain-English explainers for the numbers that decide whether a small business works. Each one pairs with a free calculator.</p>
+  {% if collections.guides.length %}
+  <ul class="guide-list">
+  {% for g in collections.guides %}
+    <li><a href="{{ g.url }}">{{ g.data.title }}</a>{% if g.data.seoDescription %} — <span class="muted">{{ g.data.seoDescription }}</span>{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% else %}
+  <p>Guides are being written and quality-checked, and will appear here as each is completed.</p>
+  {% endif %}
+</article>
