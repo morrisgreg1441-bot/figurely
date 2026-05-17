@@ -7,10 +7,10 @@
 const env = process.env;
 
 export default {
-  // Operator sets SITE_NAME + SITE_URL when they buy/verify the domain.
-  name: env.SITE_NAME || "Toolforge",
-  // Working placeholder URL; replaced via env at deploy time.
-  url: (env.SITE_URL || "https://example.invalid").replace(/\/+$/, ""),
+  // Brand chosen 2026-05-17: "Figurely" / figurely.co.uk. Still env-overridable
+  // (CI secrets win) so staging/renames need no code change.
+  name: env.SITE_NAME || "Figurely",
+  url: (env.SITE_URL || "https://figurely.co.uk").replace(/\/+$/, ""),
   tagline: env.SITE_TAGLINE || "Free calculators for running a small business.",
   description:
     env.SITE_DESCRIPTION ||

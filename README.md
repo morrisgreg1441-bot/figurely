@@ -28,17 +28,20 @@ that is hype. The grounded case is: low cost, low ongoing effort, real but slow 
 Nothing here can be done by an agent — it needs your identity, money or accounts.
 Everything is driven by GitHub **repository secrets** so no code changes are needed.
 
-1. **Buy a domain** (~£5/yr `.co.uk` or `.uk`). Pick the brand name now — the code
-   has no brand hardcoded.
+**Brand chosen: Figurely — domain `figurely.co.uk`.** It's baked in as the default,
+so even before secrets the build is correctly branded; secrets still override.
+
+1. **Buy `figurely.co.uk`** (~£5/yr). Cloudflare Registrar or Namecheap.
 2. **Create a GitHub repo** (public = free unlimited CI) and push this folder (already
    a local git repo — see bottom).
 3. **Cloudflare Pages**: create a free account → create a Pages project → connect the
    GitHub repo. Get a Cloudflare **API token** + **account ID**.
-4. **Add GitHub repo secrets** (Settings → Secrets → Actions):
-   - `SITE_NAME`, `SITE_URL` (e.g. `https://yourbrand.co.uk`), optional `SITE_TAGLINE`, `SITE_DESCRIPTION`
-   - `CONTACT_EMAIL` (a mailbox on the domain — surfaces a Contact link + populates the privacy/terms pages; AdSense review looks for this)
+4. **Add GitHub repo secrets** (Settings → Secrets → Actions) — copy-paste:
+   - `SITE_NAME` = `Figurely`
+   - `SITE_URL` = `https://figurely.co.uk`
+   - `CONTACT_EMAIL` = a mailbox on the domain, e.g. `hello@figurely.co.uk` (AdSense review looks for a contact route)
    - `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optional `CLOUDFLARE_PROJECT`
-   - `INDEXNOW_KEY` (any 32-char hex string you generate) — enables instant Bing/Yandex pings
+   - `INDEXNOW_KEY` = `e143124b55280ed80f731438a2e284c2` (pre-generated for you)
    - Later: `ADSENSE_CLIENT` (after AdSense approval), `AFF_ACCOUNTING_URL` (affiliate link)
 5. **Push to `main`** → GitHub Actions builds, tests, runs the quality gate, and deploys
    to Cloudflare automatically. The site is live.
