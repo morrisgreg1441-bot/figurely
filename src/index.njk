@@ -24,7 +24,7 @@ eleventyComputed:
 
 {% if liveTools.length %}
 {% for g in liveTools | groupBy('category') %}
-<section class="cat">
+<section class="cat" data-cat="{{ g.key | catSlug }}">
   <h2><span class="cat-ico">{{ icons[g.key] | safe }}</span>{{ g.key }}</h2>
   <ul class="tool-list">
   {% for t in g.items %}

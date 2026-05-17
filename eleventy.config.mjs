@@ -26,6 +26,14 @@ export default function (eleventyConfig) {
     JSON.stringify(obj).replace(/</g, "\\u003c")
   );
 
+  // Slugify a category name → stable token for per-category theming.
+  eleventyConfig.addFilter("catSlug", (s) =>
+    String(s || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+  );
+
   // Group an array of objects by a key, preserving first-seen order.
   eleventyConfig.addFilter("groupBy", (arr, key) => {
     const order = [];
