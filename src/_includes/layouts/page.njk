@@ -9,8 +9,13 @@ layout: layouts/base.njk
     "description": (seoDescription or site.description),
     "datePublished": (date | isoDate),
     "dateModified": (date | isoDate),
-    "author": { "@type": "Organization", "name": site.name },
-    "publisher": { "@type": "Organization", "name": site.name },
+    "author": { "@type": "Organization", "name": site.name, "url": site.url },
+    "publisher": {
+      "@type": "Organization",
+      "name": site.name,
+      "url": site.url,
+      "logo": { "@type": "ImageObject", "url": ("/icon.svg" | absUrl(site.url)) }
+    },
     "mainEntityOfPage": (page.url | absUrl(site.url))
   } | jsonld | safe }}</script>
   <h1>{{ title }}</h1>

@@ -3,7 +3,7 @@ layout: layouts/base.njk
 ---
 {% set t = tool %}
 <article class="tool" data-tool="{{ t.id }}">
-  <script type="application/ld+json">{{ t | toolLd(page.url | absUrl(site.url)) | jsonld | safe }}</script>
+  <script type="application/ld+json">{{ t | toolLd(page.url | absUrl(site.url), site.url) | jsonld | safe }}</script>
 
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Calculators</a> › <span>{{ t.category }}</span></nav>
   <h1>{{ t.name }}</h1>

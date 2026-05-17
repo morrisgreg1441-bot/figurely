@@ -15,6 +15,10 @@ import { join } from "node:path";
 
 const SITE_DIR = "_site";
 
+// Pages deliberately kept out of the sitemap (not indexable). Everything else
+// that is built MUST be discoverable, or the search-only model silently leaks.
+const SITEMAP_EXEMPT = new Set(["/404.html"]);
+
 // Minimum words of real <main> content for a content/tool page. The launch
 // tools run well over this; the threshold exists to reject thin pages.
 const MIN_WORDS = Number(process.env.QG_MIN_WORDS || 450);
@@ -96,6 +100,28 @@ for (let i = 0; i < pages.length; i++) {
         `DUPE  ${pages[i].url} ≈ ${pages[j].url} — ${(sim * 100).toFixed(0)}% similar (max ${(MAX_SIMILARITY * 100).toFixed(0)}%)`
       );
     }
+  }
+}
+
+// --- Sitemap coverage: every built, indexable page must be in sitemap.xml ----
+// (Catches the class of bug where paginated pages silently fall out of the
+//  sitemap — fatal for an organic-search-only asset.)
+let sitemapPaths = new Set();
+try {
+  const xml = await readFile(join(SITE_DIR, "sitemap.xml"), "utf8");
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    let p = m[1].replace(/^https?:\/\/[^/]+/, "");
+    if (!p.endsWith("/") && !p.includes(".")) p += "/";
+    sitemapPaths.add(p || "/");
+  }
+} catch {
+  failures.push("SITEMAP  _site/sitemap.xml missing or unreadable");
+}
+for (const f of files) {
+  const url = urlFor(f);
+  if (SITEMAP_EXEMPT.has(url)) continue;
+  if (!sitemapPaths.has(url)) {
+    failures.push(`SITEMAP  ${url} is built but absent from sitemap.xml (undiscoverable)`);
   }
 }
 

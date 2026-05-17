@@ -57,8 +57,9 @@ export default function (eleventyConfig) {
     (ids || []).map((id) => (tools || []).find((t) => t.id === id)).filter(Boolean)
   );
 
-  // Build the JSON-LD @graph (WebApplication + FAQPage) for a tool page.
-  eleventyConfig.addFilter("toolLd", (tool, absoluteUrl) => ({
+  // Build the JSON-LD @graph (WebApplication + FAQPage + BreadcrumbList) for a
+  // tool page. homeUrl is the site root (absolute).
+  eleventyConfig.addFilter("toolLd", (tool, absoluteUrl, homeUrl) => ({
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -77,6 +78,13 @@ export default function (eleventyConfig) {
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Calculators", item: (homeUrl || "").replace(/\/+$/, "") + "/" },
+          { "@type": "ListItem", position: 2, name: tool.name, item: absoluteUrl },
+        ],
       },
     ],
   }));

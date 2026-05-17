@@ -36,6 +36,7 @@ Everything is driven by GitHub **repository secrets** so no code changes are nee
    GitHub repo. Get a Cloudflare **API token** + **account ID**.
 4. **Add GitHub repo secrets** (Settings → Secrets → Actions):
    - `SITE_NAME`, `SITE_URL` (e.g. `https://yourbrand.co.uk`), optional `SITE_TAGLINE`, `SITE_DESCRIPTION`
+   - `CONTACT_EMAIL` (a mailbox on the domain — surfaces a Contact link + populates the privacy/terms pages; AdSense review looks for this)
    - `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optional `CLOUDFLARE_PROJECT`
    - `INDEXNOW_KEY` (any 32-char hex string you generate) — enables instant Bing/Yandex pings
    - Later: `ADSENSE_CLIENT` (after AdSense approval), `AFF_ACCOUNTING_URL` (affiliate link)
@@ -47,7 +48,15 @@ Everything is driven by GitHub **repository secrets** so no code changes are nee
 8. **AdSense** (do this *after* the site is live and indexed, ~4–8 weeks in — applying
    to an unindexed site invites a thin-content rejection): create an account, complete
    the UK W-8BEN tax form, add `ADSENSE_CLIENT` as a secret, push (ad code then injects
-   automatically — it is intentionally absent until then).
+   automatically — it is intentionally absent until then). In the AdSense dashboard,
+   **enable Google's consent management (CMP)** so the EEA/UK consent prompt is shown —
+   the privacy policy already in the site references this and AdSense requires it for
+   UK/EU traffic. (Optional polish: replace `src/static/og.svg` with a 1200×630 PNG —
+   some social platforms don't render SVG share images; not a launch blocker.)
+
+A `/privacy/` policy and `/terms/` page are already built and linked in the footer
+(AdSense requires a privacy policy; it discloses the ad/affiliate cookies and that the
+calculators send no data anywhere).
 
 All identity/payment (AdSense payout, HMRC self-assessment if earnings >£1,000/yr) is
 **private** — there is no public personal brand anywhere on the site.

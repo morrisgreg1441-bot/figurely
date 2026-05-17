@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Free small-business calculators">
+  <rect width="1200" height="630" fill="#0b6e4f"/>
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#ffffff"/>
+  <g transform="translate(112,150)">
+    <rect width="120" height="150" rx="10" fill="#0b6e4f"/>
+    <rect x="14" y="14" width="92" height="34" rx="5" fill="#ffffff"/>
+    <g fill="#ffffff">
+      <rect x="14" y="60" width="24" height="24" rx="4"/>
+      <rect x="48" y="60" width="24" height="24" rx="4"/>
+      <rect x="82" y="60" width="24" height="24" rx="4"/>
+      <rect x="14" y="94" width="24" height="24" rx="4"/>
+      <rect x="48" y="94" width="24" height="24" rx="4"/>
+      <rect x="82" y="94" width="24" height="42" rx="4"/>
+    </g>
+  </g>
+  <text x="280" y="250" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="64" font-weight="700" fill="#16202b">Free small-business</text>
+  <text x="280" y="330" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="64" font-weight="700" fill="#16202b">calculators</text>
+  <text x="280" y="408" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="34" fill="#5a6b7b">Break-even · margins · cash flow · ROI · day rate</text>
+  <text x="280" y="462" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="30" fill="#5a6b7b">Instant. No sign-up. Method shown.</text>
+</svg>

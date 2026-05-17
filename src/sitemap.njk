@@ -4,13 +4,15 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- for item in collections.all %}
-{%- set u = item.url %}
-{%- if u and not (u | string).endsWith(".xml") and not (u | string).endsWith(".txt") %}
-  <url>
-    <loc>{{ u | absUrl(site.url) }}</loc>
-    <lastmod>{{ item.date | isoDate }}</lastmod>
-  </url>
-{%- endif %}
+{%- set lastmod = site.buildDate | isoDate %}
+{%- set staticPages = ["/", "/guides/", "/about/", "/privacy/", "/terms/"] %}
+{%- for p in staticPages %}
+  <url><loc>{{ p | absUrl(site.url) }}</loc><lastmod>{{ lastmod }}</lastmod></url>
+{%- endfor %}
+{%- for t in liveTools %}
+  <url><loc>{{ ("/tools/" + t.id + "/") | absUrl(site.url) }}</loc><lastmod>{{ lastmod }}</lastmod></url>
+{%- endfor %}
+{%- for g in collections.guides %}
+  <url><loc>{{ g.url | absUrl(site.url) }}</loc><lastmod>{{ (g.data.date or site.buildDate) | isoDate }}</lastmod></url>
 {%- endfor %}
 </urlset>

@@ -21,6 +21,10 @@ export default {
   // tag would fail review and look broken, so absence is the correct default.
   adsenseClient: env.ADSENSE_CLIENT || "",
 
+  // Contact address (AdSense review looks for a contact route; also used in
+  // the privacy notice). Operator sets CONTACT_EMAIL once the mailbox exists.
+  contactEmail: env.CONTACT_EMAIL || "",
+
   // IndexNow key (also written to /<key>.txt by the static asset). Set in CI.
   indexNowKey: env.INDEXNOW_KEY || "",
 

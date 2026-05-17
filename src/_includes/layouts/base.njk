@@ -1,17 +1,24 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="{{ site.locale }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ seoTitle or title }} · {{ site.name }}</title>
 <meta name="description" content="{{ seoDescription or site.description }}">
 <link rel="canonical" href="{{ (page.url) | absUrl(site.url) }}">
+<meta name="robots" content="{{ robots or 'index,follow,max-image-preview:large' }}">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ seoTitle or title }}">
 <meta property="og:description" content="{{ seoDescription or site.description }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ (page.url) | absUrl(site.url) }}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:image" content="{{ '/og.svg' | absUrl(site.url) }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seoTitle or title }}">
+<meta name="twitter:description" content="{{ seoDescription or site.description }}">
+<meta name="twitter:image" content="{{ '/og.svg' | absUrl(site.url) }}">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/main.css">
 {% if site.adsenseClient %}<script async crossorigin="anonymous"
   src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsenseClient }}"></script>{% endif %}
