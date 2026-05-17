@@ -1,6 +1,26 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compute } from "../../src/static/js/tools/margin-markup-calculator.js";
+import { compute, interpret } from "../../src/static/js/tools/margin-markup-calculator.js";
+
+test("interpret: normal case is a plain-English sentence with the figures", () => {
+  const v = { costPrice: 60, salePrice: 100 };
+  assert.equal(
+    interpret(v, compute(v)),
+    "At £100 you keep £40 per sale — a 40% margin (66.67% markup)."
+  );
+});
+
+test("interpret: a loss is phrased as a loss", () => {
+  const v = { costPrice: 100, salePrice: 80 };
+  assert.equal(
+    interpret(v, compute(v)),
+    "At £80 you lose £20 per sale — a -25% margin (-20% markup)."
+  );
+});
+
+test("interpret: invalid input yields an empty string (nothing shown)", () => {
+  assert.equal(interpret({ costPrice: NaN, salePrice: 100 }, compute({ costPrice: NaN, salePrice: 100 })), "");
+});
 
 test("standard case: profit, gross margin %, markup %", () => {
   const r = compute({ costPrice: 60, salePrice: 100 });

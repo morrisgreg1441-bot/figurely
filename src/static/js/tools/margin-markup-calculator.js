@@ -27,3 +27,19 @@ export function compute({ costPrice, salePrice }) {
 
   return out;
 }
+
+// Plain-English reading of the result. Pure; "" means "show nothing".
+const money = (n) =>
+  "£" +
+  Number(n).toLocaleString("en-GB", {
+    minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
+export function interpret(values, out) {
+  if (!out || out.grossMargin === undefined) return "";
+  if (out.grossMargin && out.grossMargin.warn) return "";
+  const profit = out.profit;
+  const keepLose = profit < 0 ? `lose ${money(-profit)}` : `keep ${money(profit)}`;
+  return `At ${money(values.salePrice)} you ${keepLose} per sale — a ${out.grossMargin}% margin (${out.markup}% markup).`;
+}

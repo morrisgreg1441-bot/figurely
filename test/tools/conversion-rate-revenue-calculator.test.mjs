@@ -1,6 +1,27 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compute } from "../../src/static/js/tools/conversion-rate-revenue-calculator.js";
+import { compute, interpret } from "../../src/static/js/tools/conversion-rate-revenue-calculator.js";
+
+test("interpret: normal case is a plain-English sentence with the figures", () => {
+  const v = { visitors: 10000, conversions: 200, avgOrderValue: 50, targetConversionRate: 3 };
+  assert.equal(
+    interpret(v, compute(v)),
+    "A 2% conversion rate on 10,000 visitors earns £10,000 (£1.00/visitor). Hitting 3% would add £5,000."
+  );
+});
+
+test("interpret: no target rate drops the uplift clause", () => {
+  const v = { visitors: 10000, conversions: 200, avgOrderValue: 50, targetConversionRate: 0 };
+  assert.equal(
+    interpret(v, compute(v)),
+    "A 2% conversion rate on 10,000 visitors earns £10,000 (£1.00/visitor)."
+  );
+});
+
+test("interpret: invalid input yields an empty string (nothing shown)", () => {
+  const v = { visitors: NaN, conversions: 200, avgOrderValue: 50, targetConversionRate: 3 };
+  assert.equal(interpret(v, compute(v)), "");
+});
 
 test("standard case: rate, revenue, per-visitor, projection, uplift", () => {
   const r = compute({ visitors: 10000, conversions: 200, avgOrderValue: 50, targetConversionRate: 3 });

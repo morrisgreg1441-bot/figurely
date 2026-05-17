@@ -30,3 +30,19 @@ export function compute({ cashOnHand, monthlyExpenses, monthlyRevenue }) {
 
   return out;
 }
+
+// Plain-English reading of the result. Pure; "" means "show nothing".
+const money = (n) =>
+  "£" +
+  Number(n).toLocaleString("en-GB", {
+    minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
+export function interpret(values, out) {
+  if (!out || out.runwayMonths === undefined) return "";
+  if (out.runwayMonths && out.runwayMonths.warn)
+    return "You're cash-flow positive at these figures — cash isn't the constraint.";
+  const weeks = Math.round(out.runwayMonths * 4.345);
+  return `At a ${money(out.monthlyNetBurn)}/mo net burn, ${money(values.cashOnHand)} lasts about ${out.runwayMonths} months (~${weeks} weeks). Plan inside that.`;
+}

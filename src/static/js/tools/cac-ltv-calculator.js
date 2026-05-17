@@ -55,3 +55,24 @@ export function compute({
 
   return out;
 }
+
+// Plain-English reading of the result. Pure; "" means "show nothing".
+const money = (n) =>
+  "£" +
+  Number(n).toLocaleString("en-GB", {
+    minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
+const isWarn = (v) => v && typeof v === "object" && "warn" in v;
+
+export function interpret(values, out) {
+  if (!out || out.cac === undefined) return "";
+  if (isWarn(out.cac) || isWarn(out.ltvCacRatio)) return "";
+  const payback = Math.round(out.cacPaybackMonths * 10) / 10;
+  const heuristic =
+    out.ltvCacRatio >= 3
+      ? "Above the ~3:1 rule of thumb."
+      : "Below the ~3:1 rule of thumb.";
+  return `Each customer costs ${money(out.cac)} and is worth ${money(out.ltv)} — a ${out.ltvCacRatio}:1 return, paying back in ~${payback} months. ${heuristic}`;
+}

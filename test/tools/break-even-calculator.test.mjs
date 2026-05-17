@@ -1,6 +1,26 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compute } from "../../src/static/js/tools/break-even-calculator.js";
+import { compute, interpret } from "../../src/static/js/tools/break-even-calculator.js";
+
+test("interpret: normal case is a plain-English sentence with the figures", () => {
+  const v = { fixedCosts: 5000, pricePerUnit: 25, variableCostPerUnit: 10 };
+  assert.equal(
+    interpret(v, compute(v)),
+    "You break even at 334 units (£8,350). Every unit after that adds £15 profit."
+  );
+});
+
+test("interpret: no break-even explains the fix", () => {
+  const v = { fixedCosts: 5000, pricePerUnit: 10, variableCostPerUnit: 10 };
+  assert.equal(
+    interpret(v, compute(v)),
+    "Each sale doesn't cover its own variable cost, so there's no break-even at any volume — raise the price or cut the variable cost."
+  );
+});
+
+test("interpret: invalid input yields an empty string (nothing shown)", () => {
+  assert.equal(interpret({ fixedCosts: NaN, pricePerUnit: 25, variableCostPerUnit: 10 }, compute({ fixedCosts: NaN, pricePerUnit: 25, variableCostPerUnit: 10 })), "");
+});
 
 test("standard case: contribution, ratio, units (rounded up), revenue", () => {
   const r = compute({ fixedCosts: 5000, pricePerUnit: 25, variableCostPerUnit: 10 });

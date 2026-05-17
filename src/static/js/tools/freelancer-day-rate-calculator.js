@@ -39,3 +39,18 @@ export function compute({ targetAnnualIncome, annualBusinessCosts, billableDaysP
 
   return out;
 }
+
+// Plain-English reading of the result. Pure; "" means "show nothing".
+const money = (n) =>
+  "£" +
+  Number(n).toLocaleString("en-GB", {
+    minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
+export function interpret(values, out) {
+  if (!out || out.dayRate === undefined) return "";
+  if (out.dayRate && out.dayRate.warn)
+    return "Enter how many days you can realistically bill in a year to see the rate you need.";
+  return `To clear ${money(out.requiredAnnualBilling)} of billing over ${values.billableDaysPerYear} days, charge about ${money(out.dayRate)}/day (${money(out.hourlyRate)}/hour).`;
+}

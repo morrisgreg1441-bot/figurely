@@ -40,3 +40,30 @@ export function compute({ visitors, conversions, avgOrderValue, targetConversion
 
   return out;
 }
+
+// Plain-English reading of the result. Pure; "" means "show nothing".
+const money = (n) =>
+  "£" +
+  Number(n).toLocaleString("en-GB", {
+    minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
+const num = (n) => Number(n).toLocaleString("en-GB", { maximumFractionDigits: 2 });
+
+export function interpret(values, out) {
+  if (!out || out.conversionRate === undefined) return "";
+  if (out.conversionRate && out.conversionRate.warn) return "";
+
+  const rpv = Number.isInteger(Number(out.revenuePerVisitor))
+    ? Number(out.revenuePerVisitor).toFixed(2)
+    : num(out.revenuePerVisitor);
+
+  let s = `A ${num(out.conversionRate)}% conversion rate on ${num(values.visitors)} visitors earns ${money(out.revenue)} (£${rpv}/visitor).`;
+
+  if (out.revenueUplift !== undefined && !(out.revenueUplift && out.revenueUplift.warn)) {
+    s += ` Hitting ${num(values.targetConversionRate)}% would add ${money(out.revenueUplift)}.`;
+  }
+
+  return s;
+}

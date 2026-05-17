@@ -23,20 +23,44 @@ layout: layouts/base.njk
         </div>
       {% endfor %}
       </div>
+      {% if t.presets.length %}
+      <div class="presets" role="group" aria-label="Example scenarios">
+        <span class="presets-label">Try a scenario:</span>
+        {% for p in t.presets %}
+        <button type="button" class="preset" data-preset="{{ loop.index0 }}">{{ p.label }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
     </form>
+
     <div class="results" id="calc-results" aria-live="polite">
-      {% for o in t.outputs %}
+      <div class="answer">
+        {% for o in t.outputs %}{% if o.primary %}
+        <div class="answer-primary result" data-out="{{ o.id }}">
+          <span class="result-value" id="out-{{ o.id }}">—</span>
+          <span class="result-label">{{ o.label }}</span>
+        </div>
+        {% endif %}{% endfor %}
+      </div>
+      <div class="viz" id="calc-viz" hidden aria-hidden="true"></div>
+      <p class="interpretation" id="calc-interpret" hidden></p>
+      <div class="result-grid">
+        {% for o in t.outputs %}{% if not o.primary %}
         <div class="result" data-out="{{ o.id }}">
           <span class="result-label">{{ o.label }}</span>
           <span class="result-value" id="out-{{ o.id }}">—</span>
           {% if o.help %}<span class="result-help">{{ o.help }}</span>{% endif %}
         </div>
-      {% endfor %}
+        {% endif %}{% endfor %}
+      </div>
+      <div class="result-actions">
+        <button type="button" id="calc-copy" class="btn">Copy result</button>
+      </div>
       <p class="nojs">Enable JavaScript to calculate instantly. The full method is explained below, so the page is useful either way.</p>
     </div>
   </section>
 
-  <script type="application/json" id="tool-config">{{ { "id": t.id, "inputs": t.inputs, "outputs": t.outputs } | jsonld | safe }}</script>
+  <script type="application/json" id="tool-config">{{ { "id": t.id, "inputs": t.inputs, "outputs": t.outputs, "visual": t.visual, "presets": t.presets } | jsonld | safe }}</script>
   <script type="module" src="/js/tool-runtime.js"></script>
 
   <section class="prose">

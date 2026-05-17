@@ -45,10 +45,16 @@ const tools = [
       { id: "variableCostPerUnit", label: "Variable cost per unit", type: "number", default: 10, min: 0, step: 0.5, suffix: "£", help: "Cost that occurs per unit sold: materials, packaging, payment fees, shipping." },
     ],
     outputs: [
+      { id: "breakEvenUnits", label: "Units to break even", kind: "number", primary: true },
+      { id: "breakEvenRevenue", label: "Revenue to break even", kind: "currency", primary: true },
       { id: "contributionMargin", label: "Contribution per unit", kind: "currency", help: "Price minus variable cost — what each sale contributes to fixed costs." },
-      { id: "contributionMarginRatio", label: "Contribution margin", kind: "percent" },
-      { id: "breakEvenUnits", label: "Break-even point (units)", kind: "number" },
-      { id: "breakEvenRevenue", label: "Break-even point (revenue)", kind: "currency" },
+      { id: "contributionMarginRatio", label: "Contribution margin", kind: "percent", help: "Share of each sale price left after variable cost." },
+    ],
+    visual: { kind: "progress", value: "contributionMarginRatio", max: 100, caption: "Each sale's price is" },
+    presets: [
+      { label: "Café", values: { fixedCosts: 4000, pricePerUnit: 3.5, variableCostPerUnit: 1.2 } },
+      { label: "E-commerce", values: { fixedCosts: 2500, pricePerUnit: 30, variableCostPerUnit: 18 } },
+      { label: "SaaS", values: { fixedCosts: 9000, pricePerUnit: 49, variableCostPerUnit: 6 } },
     ],
     intro:
       "<p>The break-even point is the moment a product or business stops losing money and starts covering its costs. Below it, every day costs you money; above it, every sale is contributing to profit. Knowing the exact number — in units <em>and</em> in revenue — turns vague anxiety about pricing into a concrete target you can plan around.</p>" +
@@ -93,9 +99,15 @@ const tools = [
       { id: "salePrice", label: "Sale price", type: "number", default: 100, min: 0, step: 0.5, suffix: "£", help: "What the customer pays for one unit (excl. VAT) — your headline selling price before any tax." },
     ],
     outputs: [
-      { id: "profit", label: "Profit per unit", kind: "currency", help: "Sale price minus cost price — the cash each sale leaves you before fixed overheads. A negative figure means you're selling at a loss." },
-      { id: "grossMargin", label: "Gross margin", kind: "percent", help: "Profit as a percentage of the sale price — what slice of your revenue you actually keep." },
+      { id: "profit", label: "Profit per unit", kind: "currency", primary: true, help: "Sale price minus cost price — the cash each sale leaves you before fixed overheads. A negative figure means you're selling at a loss." },
+      { id: "grossMargin", label: "Gross margin", kind: "percent", primary: true, help: "Profit as a percentage of the sale price — what slice of your revenue you actually keep." },
       { id: "markup", label: "Markup", kind: "percent", help: "Profit as a percentage of the cost price — how much you added on top of cost to set the price." },
+    ],
+    visual: { kind: "progress", value: "grossMargin", max: 100, caption: "Of each sale you keep" },
+    presets: [
+      { label: "Retail", values: { costPrice: 12, salePrice: 24 } },
+      { label: "Wholesale", values: { costPrice: 80, salePrice: 95 } },
+      { label: "Services", values: { costPrice: 50, salePrice: 250 } },
     ],
     intro:
       "<p>Margin and markup describe the same gap between cost and price, but they measure it against different things — and confusing the two is the single most common pricing mistake small businesses make. <strong>Margin</strong> is profit as a percentage of the <em>sale price</em>; <strong>markup</strong> is the same profit as a percentage of the <em>cost</em>. A product bought for £60 and sold for £100 carries a 40% margin but a 66.67% markup. Neither figure is wrong — they answer different questions — but treating a target margin as if it were a markup quietly leaves money on the table on every single sale.</p>" +
@@ -143,9 +155,15 @@ const tools = [
       { id: "monthlyRevenue", label: "Monthly revenue", type: "number", default: 4000, min: 0, step: 500, suffix: "£", help: "Cash you reliably collect each month. Use money actually received, not invoiced — late payers don't extend runway." },
     ],
     outputs: [
+      { id: "runwayMonths", label: "Runway (months)", kind: "number", primary: true, help: "How many months your cash lasts at the current net burn before it reaches zero." },
       { id: "monthlyNetBurn", label: "Monthly net burn", kind: "currency", help: "Expenses minus revenue — the cash you lose each month after what you bring in." },
-      { id: "runwayMonths", label: "Runway (months)", kind: "number", help: "How many months your cash lasts at the current net burn before it reaches zero." },
       { id: "runwayWeeks", label: "Runway (weeks)", kind: "number", help: "The same runway expressed in weeks (≈4.345 weeks per month) for shorter, sharper planning." },
+    ],
+    visual: { kind: "meter", value: "runwayMonths", max: 18, benchmark: 6, benchmarkLabel: "6-month floor", caption: "Months of runway" },
+    presets: [
+      { label: "Pre-revenue startup", values: { cashOnHand: 50000, monthlyExpenses: 9000, monthlyRevenue: 0 } },
+      { label: "Growing", values: { cashOnHand: 80000, monthlyExpenses: 18000, monthlyRevenue: 11000 } },
+      { label: "Tight month", values: { cashOnHand: 12000, monthlyExpenses: 7500, monthlyRevenue: 2000 } },
     ],
     intro:
       "<p>Runway is the number that quietly kills businesses. Not a bad product, not weak demand — running out of cash before any of that gets fixed. A company can be growing, profitable on paper, and full of promising pipeline, yet still fail simply because the bank balance hit zero on a Tuesday and payroll was due on the Friday. Runway is how many months stand between you and that Tuesday, and it is the single figure every founder should be able to recite from memory.</p>" +
@@ -192,9 +210,22 @@ const tools = [
       { id: "holdingPeriodMonths", label: "Holding period (months)", type: "number", default: 24, min: 0, step: 1, help: "How long your money was tied up, in months. Used to annualise the return so different time spans can be compared." },
     ],
     outputs: [
+      { id: "roi", label: "ROI", kind: "percent", primary: true, help: "Net profit as a percentage of the initial investment — the headline return over the whole period." },
+      { id: "annualisedRoi", label: "Annualised ROI", kind: "percent", primary: true, help: "The equivalent return per year, so a 6-month and a 3-year investment can be compared on a level footing." },
       { id: "netProfit", label: "Net profit", kind: "currency", help: "Total returned minus what you put in. Negative means the investment lost money." },
-      { id: "roi", label: "ROI", kind: "percent", help: "Net profit as a percentage of the initial investment — the headline return over the whole period." },
-      { id: "annualisedRoi", label: "Annualised ROI", kind: "percent", help: "The equivalent return per year, so a 6-month and a 3-year investment can be compared on a level footing." },
+    ],
+    visual: {
+      kind: "split",
+      parts: [
+        { value: "initialInvestment", label: "Invested" },
+        { value: "netProfit", label: "Profit" },
+      ],
+      caption: "Money in vs profit",
+    },
+    presets: [
+      { label: "Marketing campaign", values: { initialInvestment: 2000, amountReturned: 5000, holdingPeriodMonths: 6 } },
+      { label: "Equipment", values: { initialInvestment: 8000, amountReturned: 12000, holdingPeriodMonths: 36 } },
+      { label: "Long-term project", values: { initialInvestment: 25000, amountReturned: 60000, holdingPeriodMonths: 48 } },
     ],
     intro:
       "<p>Return on investment (ROI) is the single most common way to judge whether money you committed actually did its job. It expresses your gain as a percentage of what you put in, so a £300 profit on £1,000 and a £3,000 profit on £10,000 can be compared directly — both are a 30% return. That makes ROI a fast, universal sanity check for everything from a marketing campaign to a piece of equipment to a stake in a project.</p>" +
@@ -243,9 +274,22 @@ const tools = [
       { id: "hoursPerDay", label: "Billable hours per day", type: "number", default: 7.5, min: 0, step: 0.5, help: "Chargeable hours in a working day. Used only to convert the day rate into an equivalent hourly rate." },
     ],
     outputs: [
+      { id: "dayRate", label: "Day rate", kind: "currency", primary: true, help: "Required annual billing divided by the days you can actually bill." },
+      { id: "hourlyRate", label: "Equivalent hourly rate", kind: "currency", primary: true, help: "The day rate spread across your billable hours — useful for hourly contracts." },
       { id: "requiredAnnualBilling", label: "Required annual billing", kind: "currency", help: "Total you must invoice in a year — your target income plus all business costs." },
-      { id: "dayRate", label: "Day rate", kind: "currency", help: "Required annual billing divided by the days you can actually bill." },
-      { id: "hourlyRate", label: "Equivalent hourly rate", kind: "currency", help: "The day rate spread across your billable hours — useful for hourly contracts." },
+    ],
+    visual: {
+      kind: "split",
+      parts: [
+        { value: "targetAnnualIncome", label: "Your income" },
+        { value: "annualBusinessCosts", label: "Business costs" },
+      ],
+      caption: "What your billing must cover",
+    },
+    presets: [
+      { label: "New freelancer", values: { targetAnnualIncome: 35000, annualBusinessCosts: 4000, billableDaysPerYear: 180, hoursPerDay: 7 } },
+      { label: "Established", values: { targetAnnualIncome: 60000, annualBusinessCosts: 9000, billableDaysPerYear: 220, hoursPerDay: 7.5 } },
+      { label: "Part-time", values: { targetAnnualIncome: 22000, annualBusinessCosts: 3000, billableDaysPerYear: 110, hoursPerDay: 6 } },
     ],
     intro:
       "<p>The classic freelancer pricing mistake is dividing a target salary by the number of working days in a year — roughly 260 — and quoting that as a day rate. It feels logical and it is badly wrong. It ignores that you cannot bill every working day: holiday, illness, admin, invoicing, marketing, proposals, training and the dead time between contracts all eat into the year. It also ignores that, unlike an employee, you personally pay for software, equipment, insurance, an accountant and your own pension. Price off 260 days and zero overheads and you have quietly signed up to earn far less than the salary you were aiming for, while carrying all the risk of self-employment.</p>" +
@@ -299,10 +343,16 @@ const tools = [
       { id: "avgCustomerLifespanMonths", label: "Average customer lifespan", type: "number", default: 18, min: 0, step: 1, help: "How many months an average customer stays before churning. Roughly 1 ÷ monthly churn rate if you track churn." },
     ],
     outputs: [
-      { id: "cac", label: "Customer acquisition cost (CAC)", kind: "currency", help: "Average cost to win one new customer — spend divided by customers acquired." },
+      { id: "cac", label: "Customer acquisition cost (CAC)", kind: "currency", primary: true, help: "Average cost to win one new customer — spend divided by customers acquired." },
+      { id: "ltvCacRatio", label: "LTV : CAC ratio", kind: "number", primary: true, help: "How many pounds of lifetime gross profit each pound of acquisition spend buys back." },
       { id: "ltv", label: "Customer lifetime value (LTV)", kind: "currency", help: "Gross-profit value of an average customer over their whole lifespan." },
-      { id: "ltvCacRatio", label: "LTV : CAC ratio", kind: "number", help: "How many pounds of lifetime gross profit each pound of acquisition spend buys back." },
       { id: "cacPaybackMonths", label: "CAC payback period (months)", kind: "number", help: "Months of gross profit from one customer needed to earn back what they cost to acquire." },
+    ],
+    visual: { kind: "meter", value: "ltvCacRatio", max: 6, benchmark: 3, benchmarkLabel: "3:1 rule of thumb", caption: "LTV : CAC" },
+    presets: [
+      { label: "Healthy SaaS", values: { marketingSpend: 5000, newCustomersAcquired: 50, avgMonthlyRevenuePerCustomer: 40, grossMarginPct: 80, avgCustomerLifespanMonths: 24 } },
+      { label: "Thin margins", values: { marketingSpend: 8000, newCustomersAcquired: 40, avgMonthlyRevenuePerCustomer: 60, grossMarginPct: 35, avgCustomerLifespanMonths: 12 } },
+      { label: "Early stage", values: { marketingSpend: 3000, newCustomersAcquired: 12, avgMonthlyRevenuePerCustomer: 35, grossMarginPct: 70, avgCustomerLifespanMonths: 9 } },
     ],
     intro:
       "<p>Almost every growing business spends money to win customers — on ads, content, sales effort, agencies and tools — and earns it back slowly, one invoice at a time. <strong>CAC</strong> (customer acquisition cost) is what it costs you, on average, to win one new customer. <strong>LTV</strong> (customer lifetime value) is the gross profit an average customer generates before they leave. The relationship between the two decides whether growth makes you richer or simply burns cash faster: if you spend more acquiring a customer than they will ever be worth, scaling marketing only deepens the hole.</p>" +
@@ -352,11 +402,24 @@ const tools = [
       { id: "targetConversionRate", label: "Target conversion rate (what-if)", type: "number", default: 3, min: 0, step: 0.1, suffix: "%", help: "Optional: a conversion rate you're aiming for. The tool projects the revenue that rate would produce at the same traffic and order value." },
     ],
     outputs: [
-      { id: "conversionRate", label: "Conversion rate", kind: "percent", help: "Conversions ÷ visitors. The single most leveraged number in your funnel." },
-      { id: "revenue", label: "Revenue", kind: "currency", help: "Conversions × average order value for the period." },
+      { id: "conversionRate", label: "Conversion rate", kind: "percent", primary: true, help: "Conversions ÷ visitors. The single most leveraged number in your funnel." },
+      { id: "revenue", label: "Revenue", kind: "currency", primary: true, help: "Conversions × average order value for the period." },
       { id: "revenuePerVisitor", label: "Revenue per visitor", kind: "currency", help: "Revenue ÷ visitors — what every single visit is worth on average, and the figure to grow." },
       { id: "projectedRevenue", label: "Projected revenue at target rate", kind: "currency", help: "Revenue if the same traffic converted at your target rate, holding order value constant." },
       { id: "revenueUplift", label: "Revenue uplift", kind: "currency", help: "Extra revenue the target rate would unlock versus today — the prize for optimisation work." },
+    ],
+    visual: {
+      kind: "split",
+      parts: [
+        { value: "revenue", label: "Now" },
+        { value: "revenueUplift", label: "Uplift at target" },
+      ],
+      caption: "Revenue now vs the target-rate gain",
+    },
+    presets: [
+      { label: "Ecommerce store", values: { visitors: 25000, conversions: 500, avgOrderValue: 45, targetConversionRate: 3 } },
+      { label: "Lead-gen site", values: { visitors: 8000, conversions: 240, avgOrderValue: 120, targetConversionRate: 4 } },
+      { label: "High-ticket", values: { visitors: 3000, conversions: 24, avgOrderValue: 1800, targetConversionRate: 1.5 } },
     ],
     intro:
       "<p>Conversion rate is the highest-leverage number most small businesses never calculate properly. It compresses everything your funnel does — the offer, the page, the checkout, the trust signals — into one figure: of the people who arrived, how many acted. Because revenue is traffic × conversion rate × order value, a small move in the middle term flows straight to the bottom line without spending a penny more on acquiring visitors. A site converting at 2% that reaches 3% has not improved by 1 percentage point in any trivial sense; it has increased revenue from the same traffic by 50%.</p>" +
@@ -404,9 +467,22 @@ const tools = [
       { id: "termMonths", label: "Term", type: "number", default: 36, min: 1, step: 1, suffix: "months", help: "How many monthly instalments the loan is repaid over (e.g. 36 = 3 years)." },
     ],
     outputs: [
-      { id: "monthlyRepayment", label: "Monthly repayment", kind: "currency", help: "The fixed amount due each month — principal plus interest combined." },
+      { id: "monthlyRepayment", label: "Monthly repayment", kind: "currency", primary: true, help: "The fixed amount due each month — principal plus interest combined." },
+      { id: "totalInterest", label: "Total interest", kind: "currency", primary: true, help: "Total repaid minus the amount borrowed — the price of the borrowing itself." },
       { id: "totalRepaid", label: "Total repaid", kind: "currency", help: "Every instalment added up over the full term — the true cash cost of the loan." },
-      { id: "totalInterest", label: "Total interest", kind: "currency", help: "Total repaid minus the amount borrowed — the price of the borrowing itself." },
+    ],
+    visual: {
+      kind: "split",
+      parts: [
+        { value: "loanAmount", label: "Principal" },
+        { value: "totalInterest", label: "Interest" },
+      ],
+      caption: "What you repay: principal vs interest",
+    },
+    presets: [
+      { label: "Equipment loan", values: { loanAmount: 20000, annualInterestRatePct: 9, termMonths: 36 } },
+      { label: "Working capital", values: { loanAmount: 50000, annualInterestRatePct: 11.5, termMonths: 60 } },
+      { label: "Interest-free (0%)", values: { loanAmount: 10000, annualInterestRatePct: 0, termMonths: 12 } },
     ],
     intro:
       "<p>Borrowing to fund stock, equipment or growth only makes sense if the repayment fits your cash flow and the total cost is one you'd knowingly accept. The headline monthly figure is what hits your bank account every month, so it has to sit comfortably alongside rent, payroll and tax — a repayment that looks affordable in a spreadsheet can still strangle a business in a slow month. This calculator gives you that monthly number instantly so you can sense-check a loan against your real cash position before you commit to it.</p>" +

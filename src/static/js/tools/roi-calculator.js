@@ -30,3 +30,33 @@ export function compute({ initialInvestment, amountReturned, holdingPeriodMonths
 
   return out;
 }
+
+// Plain-English reading of the result. Pure; "" means "show nothing".
+const money = (n) =>
+  "£" +
+  Number(n).toLocaleString("en-GB", {
+    minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
+export function interpret(values, out) {
+  if (!out || out.netProfit === undefined) return "";
+  if (out.roi && out.roi.warn) return "";
+
+  const { initialInvestment, amountReturned, holdingPeriodMonths } = values;
+  const lead = `${money(initialInvestment)} returning ${money(amountReturned)} over ${holdingPeriodMonths} month${holdingPeriodMonths === 1 ? "" : "s"}`;
+
+  const annualisedKnown = !(out.annualisedRoi && out.annualisedRoi.warn);
+
+  if (out.netProfit < 0) {
+    const base = `${lead} is a loss of ${money(-out.netProfit)} — a ${out.roi}% return`;
+    return annualisedKnown
+      ? `${base}, about ${out.annualisedRoi}% a year.`
+      : `${base}.`;
+  }
+
+  const base = `${lead} is a ${out.roi}% return`;
+  return annualisedKnown
+    ? `${base} — about ${out.annualisedRoi}% a year.`
+    : `${base}.`;
+}

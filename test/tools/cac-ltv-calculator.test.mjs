@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compute } from "../../src/static/js/tools/cac-ltv-calculator.js";
+import { compute, interpret } from "../../src/static/js/tools/cac-ltv-calculator.js";
 
 test("standard case: cac, ltv, ratio, payback", () => {
   const r = compute({
@@ -64,6 +64,56 @@ test("incomplete/invalid input => empty result (UI shows placeholders)", () => {
     }),
     {}
   );
+});
+
+test("interpret: normal case is a plain-English sentence with the figures, above the heuristic", () => {
+  const v = {
+    marketingSpend: 5000,
+    newCustomersAcquired: 50,
+    avgMonthlyRevenuePerCustomer: 40,
+    grossMarginPct: 75,
+    avgCustomerLifespanMonths: 18,
+  };
+  assert.equal(
+    interpret(v, compute(v)),
+    "Each customer costs £100 and is worth £540 — a 5.4:1 return, paying back in ~3.3 months. Above the ~3:1 rule of thumb."
+  );
+});
+
+test("interpret: ratio below the heuristic is phrased as below, not a verdict", () => {
+  const v = {
+    marketingSpend: 1000,
+    newCustomersAcquired: 7,
+    avgMonthlyRevenuePerCustomer: 9.99,
+    grossMarginPct: 66,
+    avgCustomerLifespanMonths: 11,
+  };
+  assert.equal(
+    interpret(v, compute(v)),
+    "Each customer costs £142.86 and is worth £72.53 — a 0.51:1 return, paying back in ~21.7 months. Below the ~3:1 rule of thumb."
+  );
+});
+
+test("interpret: zero customers (cac warn) yields an empty string (nothing shown)", () => {
+  const v = {
+    marketingSpend: 5000,
+    newCustomersAcquired: 0,
+    avgMonthlyRevenuePerCustomer: 40,
+    grossMarginPct: 75,
+    avgCustomerLifespanMonths: 18,
+  };
+  assert.equal(interpret(v, compute(v)), "");
+});
+
+test("interpret: invalid input yields an empty string (nothing shown)", () => {
+  const v = {
+    marketingSpend: NaN,
+    newCustomersAcquired: 50,
+    avgMonthlyRevenuePerCustomer: 40,
+    grossMarginPct: 75,
+    avgCustomerLifespanMonths: 18,
+  };
+  assert.equal(interpret(v, compute(v)), "");
 });
 
 test("rounding: cac, ltv, ratio and payback rounded to 2 dp", () => {

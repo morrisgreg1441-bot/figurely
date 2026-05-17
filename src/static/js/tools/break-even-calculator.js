@@ -34,3 +34,18 @@ export function compute({ fixedCosts, pricePerUnit, variableCostPerUnit }) {
 
   return out;
 }
+
+// Plain-English reading of the result. Pure; "" means "show nothing".
+const money = (n) =>
+  "£" +
+  Number(n).toLocaleString("en-GB", {
+    minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
+export function interpret(values, out) {
+  if (!out || out.breakEvenUnits === undefined) return "";
+  if (out.breakEvenUnits && out.breakEvenUnits.warn)
+    return "Each sale doesn't cover its own variable cost, so there's no break-even at any volume — raise the price or cut the variable cost.";
+  return `You break even at ${out.breakEvenUnits} units (${money(out.breakEvenRevenue)}). Every unit after that adds ${money(out.contributionMargin)} profit.`;
+}

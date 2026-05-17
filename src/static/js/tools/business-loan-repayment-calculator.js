@@ -24,3 +24,23 @@ export function compute({ loanAmount, annualInterestRatePct, termMonths }) {
 
   return { monthlyRepayment, totalRepaid, totalInterest };
 }
+
+// Plain-English reading of the result. Pure; "" means "show nothing".
+const money = (n) =>
+  "£" +
+  Number(n).toLocaleString("en-GB", {
+    minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
+const num = (n) =>
+  Number(n).toLocaleString("en-GB", { maximumFractionDigits: 2 });
+
+export function interpret(values, out) {
+  if (!out || out.monthlyRepayment === undefined) return "";
+  const { loanAmount, annualInterestRatePct, termMonths } = values;
+  const head = `${money(loanAmount)} over ${termMonths} months at ${num(annualInterestRatePct)}% costs ${money(out.monthlyRepayment)}/month — ${money(out.totalRepaid)} in total`;
+  if (out.totalInterest === 0)
+    return `${head}, with no interest cost (interest-free).`;
+  return `${head}, of which ${money(out.totalInterest)} is interest.`;
+}

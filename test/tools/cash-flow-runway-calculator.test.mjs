@@ -1,6 +1,32 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compute } from "../../src/static/js/tools/cash-flow-runway-calculator.js";
+import { compute, interpret } from "../../src/static/js/tools/cash-flow-runway-calculator.js";
+
+test("interpret: normal case is a plain-English sentence with the figures", () => {
+  const v = { cashOnHand: 30000, monthlyExpenses: 12000, monthlyRevenue: 4000 };
+  assert.equal(
+    interpret(v, compute(v)),
+    "At a £8,000/mo net burn, £30,000 lasts about 3.75 months (~16 weeks). Plan inside that."
+  );
+});
+
+test("interpret: cash-flow positive says cash isn't the constraint", () => {
+  const v = { cashOnHand: 30000, monthlyExpenses: 4000, monthlyRevenue: 12000 };
+  assert.equal(
+    interpret(v, compute(v)),
+    "You're cash-flow positive at these figures — cash isn't the constraint."
+  );
+});
+
+test("interpret: invalid input yields an empty string (nothing shown)", () => {
+  assert.equal(
+    interpret(
+      { cashOnHand: NaN, monthlyExpenses: 12000, monthlyRevenue: 4000 },
+      compute({ cashOnHand: NaN, monthlyExpenses: 12000, monthlyRevenue: 4000 })
+    ),
+    ""
+  );
+});
 
 test("standard case: net burn, runway in months and weeks", () => {
   const r = compute({ cashOnHand: 30000, monthlyExpenses: 12000, monthlyRevenue: 4000 });

@@ -7,13 +7,25 @@ eleventyComputed:
 ---
 <div class="hero">
   <h1>{{ site.name }}</h1>
-  <p class="lede">{{ site.tagline }} Every calculator is free, instant, needs no sign-up, and explains its method so you can trust the number.</p>
+  <p class="lede">{{ site.tagline }} Each one gives you the answer instantly, shows the working, and explains what the number means.</p>
+  <ul class="hero-points">
+    <li>Free, no sign-up</li>
+    <li>Runs in your browser — your figures never leave your device</li>
+    <li>Method &amp; worked example on every tool</li>
+  </ul>
 </div>
+
+{% set icons = {
+  "Pricing & profit": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6-6 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  "Cash flow": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7h6a3 3 0 010 6H8m0 0h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  "Investment & returns": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  "Growth metrics": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="8" width="4" height="12" rx="1" fill="currentColor"/><rect x="16" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>'
+} %}
 
 {% if liveTools.length %}
 {% for g in liveTools | groupBy('category') %}
 <section class="cat">
-  <h2>{{ g.key }}</h2>
+  <h2><span class="cat-ico">{{ icons[g.key] | safe }}</span>{{ g.key }}</h2>
   <ul class="tool-list">
   {% for t in g.items %}
     <li><a href="/tools/{{ t.id }}/"><strong>{{ t.name }}</strong><span>{{ t.seoDescription }}</span></a></li>

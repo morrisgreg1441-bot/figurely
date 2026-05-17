@@ -1,6 +1,37 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compute } from "../../src/static/js/tools/freelancer-day-rate-calculator.js";
+import { compute, interpret } from "../../src/static/js/tools/freelancer-day-rate-calculator.js";
+
+test("interpret: normal case is a plain-English sentence with the figures", () => {
+  const v = {
+    targetAnnualIncome: 45000,
+    annualBusinessCosts: 6000,
+    billableDaysPerYear: 220,
+    hoursPerDay: 7.5,
+  };
+  assert.equal(
+    interpret(v, compute(v)),
+    "To clear £51,000 of billing over 220 days, charge about £231.82/day (£30.91/hour).",
+  );
+});
+
+test("interpret: zero billable days asks for a realistic number (no misleading rate)", () => {
+  const v = {
+    targetAnnualIncome: 45000,
+    annualBusinessCosts: 6000,
+    billableDaysPerYear: 0,
+    hoursPerDay: 7.5,
+  };
+  assert.equal(
+    interpret(v, compute(v)),
+    "Enter how many days you can realistically bill in a year to see the rate you need.",
+  );
+});
+
+test("interpret: invalid input yields an empty string (nothing shown)", () => {
+  const v = { targetAnnualIncome: NaN, annualBusinessCosts: 6000, billableDaysPerYear: 220, hoursPerDay: 7.5 };
+  assert.equal(interpret(v, compute(v)), "");
+});
 
 test("standard case: required billing, day rate, hourly rate", () => {
   const r = compute({
