@@ -48,7 +48,9 @@ jobs:
       # Serve the IndexNow key file at /<key>.txt (required by the protocol).
       - name: Write IndexNow key file
         if: ${{ secrets.INDEXNOW_KEY != '' }}
-        run: printf '%s' "${{ secrets.INDEXNOW_KEY }}" > "_site/${{ secrets.INDEXNOW_KEY }}.txt"
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: printf '%s' "$INDEXNOW_KEY" > "_site/$INDEXNOW_KEY.txt"
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

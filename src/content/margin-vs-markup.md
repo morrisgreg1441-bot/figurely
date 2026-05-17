@@ -60,9 +60,9 @@ underprices you, and the higher your target, the wider the shortfall.
 The two are tied together by simple formulas, so you never have to guess.
 
 - **Markup from margin:** markup = margin ÷ (1 − margin). A 40% margin is
-  0.40 ÷ 0.60 = 66.7% markup.
-- **Margin from markup:** margin = markup ÷ (1 + markup). A 66.7% markup is
-  0.667 ÷ 1.667 = 40% margin.
+  0.40 ÷ 0.60 = 66.67% markup.
+- **Margin from markup:** margin = markup ÷ (1 + markup). A 66.67% markup is
+  0.6667 ÷ 1.6667 ≈ 40% margin.
 
 A quick reference for the pairs that come up most often:
 
@@ -72,11 +72,11 @@ A quick reference for the pairs that come up most often:
 | 20% | 25% |
 | 25% | 33.3% |
 | 30% | 42.9% |
-| 33.3% | 50% |
-| 40% | 66.7% |
+| 33.33% | 50% |
+| 40% | 66.67% |
 | 50% | 100% |
 | 60% | 150% |
-| 66.7% | 200% |
+| 66.67% | 200% |
 
 Reading the table, the practical lesson is plain: at low percentages the two
 numbers are close enough that the error is small, but they pull apart fast. By

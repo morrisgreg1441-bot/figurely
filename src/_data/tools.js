@@ -52,7 +52,7 @@ const tools = [
     ],
     intro:
       "<p>The break-even point is the moment a product or business stops losing money and starts covering its costs. Below it, every day costs you money; above it, every sale is contributing to profit. Knowing the exact number — in units <em>and</em> in revenue — turns vague anxiety about pricing into a concrete target you can plan around.</p>" +
-      "<p>This calculator uses the contribution-margin method, the same approach taught in management accounting. You enter your fixed costs for a period, your selling price, and the variable cost of producing one unit. It returns the contribution each unit makes toward fixed costs, the number of units you must sell to break even, and the revenue that represents. It is built for UK small businesses and freelancers: prices are treated as ex-VAT, and the logic is transparent and explained below so you can trust the number rather than just take it.</p>",
+      "<p>This calculator uses the contribution-margin method, the same approach taught in management accounting. You enter your fixed costs for a period, your selling price, and the variable cost of producing one unit. It returns the contribution each unit makes towards fixed costs, the number of units you must sell to break even, and the revenue that represents. Prices are treated as ex-VAT, and the method is set out in full below with a worked example so you can verify it.</p>",
     howItWorks:
       "<p>Two formulas do all the work:</p>" +
       "<p><strong>Contribution per unit</strong> = selling price − variable cost per unit. This is the slice of every sale left over after the costs that scale with volume.</p>" +
@@ -116,7 +116,7 @@ const tools = [
       { q: "What does a negative result mean?", a: "It means the cost price is higher than the sale price, so you lose money on every unit. The calculator shows the negative profit, margin and markup deliberately, so a loss-making product is obvious rather than hidden behind a zero." },
     ],
     affiliate: [
-      { label: "Track costs and margins automatically with accounting software", note: "Cloud bookkeeping that records cost and sale prices so margins update without spreadsheets.", urlEnv: "AFF_ACCOUNTING_URL" },
+      { label: "Track costs and margins automatically with accounting software", note: "Records cost and sale prices so your margins update automatically instead of in spreadsheets.", urlEnv: "AFF_ACCOUNTING_URL" },
     ],
     related: ["break-even-calculator", "freelancer-day-rate-calculator", "roi-calculator"],
   },
@@ -165,7 +165,7 @@ const tools = [
       { q: "Should I include my own salary or drawings in expenses?", a: "Yes — if you need to take money out to keep going, it's a real outflow and ignoring it overstates runway. Many owners run it twice, with and without drawings, to see both the true floor and the bare-survival floor." },
     ],
     affiliate: [
-      { label: "Track cash flow automatically with accounting software", note: "Cloud bookkeeping that shows live burn and balance so your runway is never a guess.", urlEnv: "AFF_ACCOUNTING_URL" },
+      { label: "Track cash flow automatically with accounting software", note: "Shows live burn and bank balance so your runway is a current figure, not a monthly guess.", urlEnv: "AFF_ACCOUNTING_URL" },
     ],
     related: ["break-even-calculator", "business-loan-repayment-calculator", "roi-calculator"],
   },
@@ -189,7 +189,7 @@ const tools = [
     inputs: [
       { id: "initialInvestment", label: "Initial investment", type: "number", default: 1000, min: 0, step: 100, suffix: "£", help: "The total amount you put in up front: capital, ad spend, equipment, or project cost." },
       { id: "amountReturned", label: "Total amount returned", type: "number", default: 1300, min: 0, step: 100, suffix: "£", help: "The total value you receive back, including the return of your original capital — not just the gain." },
-      { id: "holdingPeriodMonths", label: "Holding period (months)", type: "number", default: 12, min: 0, step: 1, help: "How long your money was tied up, in months. Used to annualise the return so different time spans can be compared." },
+      { id: "holdingPeriodMonths", label: "Holding period (months)", type: "number", default: 24, min: 0, step: 1, help: "How long your money was tied up, in months. Used to annualise the return so different time spans can be compared." },
     ],
     outputs: [
       { id: "netProfit", label: "Net profit", kind: "currency", help: "Total returned minus what you put in. Negative means the investment lost money." },
@@ -198,7 +198,7 @@ const tools = [
     ],
     intro:
       "<p>Return on investment (ROI) is the single most common way to judge whether money you committed actually did its job. It expresses your gain as a percentage of what you put in, so a £300 profit on £1,000 and a £3,000 profit on £10,000 can be compared directly — both are a 30% return. That makes ROI a fast, universal sanity check for everything from a marketing campaign to a piece of equipment to a stake in a project.</p>" +
-      "<p>Plain ROI has one blind spot: it ignores time. Earning 30% in twelve months is very different from earning 30% over three years, yet the headline figure is identical. That is why this calculator also reports <strong>annualised ROI</strong> — the equivalent yearly rate, found by compounding the total return over the holding period. Annualised ROI is what lets you fairly compare a quick six-month win against a slow multi-year hold, or rank several opportunities that each ran for a different length of time. Enter your initial outlay, the total amount you got back, and how many months your money was tied up; the logic is transparent and explained below so you can trust the number rather than just take it.</p>",
+      "<p>Plain ROI has one blind spot: it ignores time. Earning 30% in twelve months is very different from earning 30% over three years, yet the headline figure is identical. That is why this calculator also reports <strong>annualised ROI</strong> — the equivalent yearly rate, found by compounding the total return over the holding period. Annualised ROI is what lets you fairly compare a quick six-month win against a slow multi-year hold, or rank several opportunities that each ran for a different length of time. Enter your initial outlay, the total amount you got back, and how many months your money was tied up; the annualisation formula is written out below with a worked example.</p>",
     howItWorks:
       "<p>Three figures are derived from your inputs:</p>" +
       "<p><strong>Net profit</strong> = total amount returned − initial investment. The amount returned is the full value you received back, including the return of your original capital, so net profit is the true gain (or loss).</p>" +
@@ -215,7 +215,7 @@ const tools = [
       { q: "Is this investment advice?", a: "No. It is a general business calculator for measuring returns on things like campaigns, equipment or projects. It does not account for tax, fees or risk and is not a recommendation to make any particular investment — treat it as a measurement tool, not advice." },
     ],
     affiliate: [
-      { label: "Track investment returns with accounting software", note: "Cloud bookkeeping that records what you put in and what came back so ROI is always current.", urlEnv: "AFF_ACCOUNTING_URL" },
+      { label: "Track investment returns with accounting software", note: "Records what you put in and what came back, so returns stay current without a spreadsheet.", urlEnv: "AFF_ACCOUNTING_URL" },
     ],
     related: ["break-even-calculator", "margin-markup-calculator", "cac-ltv-calculator"],
   },
@@ -249,7 +249,7 @@ const tools = [
     ],
     intro:
       "<p>The classic freelancer pricing mistake is dividing a target salary by the number of working days in a year — roughly 260 — and quoting that as a day rate. It feels logical and it is badly wrong. It ignores that you cannot bill every working day: holiday, illness, admin, invoicing, marketing, proposals, training and the dead time between contracts all eat into the year. It also ignores that, unlike an employee, you personally pay for software, equipment, insurance, an accountant and your own pension. Price off 260 days and zero overheads and you have quietly signed up to earn far less than the salary you were aiming for, while carrying all the risk of self-employment.</p>" +
-      "<p>This calculator works the problem backwards from the answer you actually care about. You state the pre-tax income you want the business to produce for you and the yearly cost of running it; it adds those together to get the total you must invoice, then divides by the days you can <em>realistically</em> bill — not the days you could theoretically work. The result is a defensible day rate and an equivalent hourly rate. It is built for UK freelancers and contractors and the logic is shown in full below so you can sanity-check it rather than just trust it. One honest caveat up front: this is rate-setting arithmetic, not tax advice — see the assumptions.</p>",
+      "<p>This calculator works the problem backwards from the answer you actually care about. You state the pre-tax income you want the business to produce for you and the yearly cost of running it; it adds those together to get the total you must invoice, then divides by the days you can <em>realistically</em> bill — not the days you could theoretically work. The result is a defensible day rate and an equivalent hourly rate. One honest caveat up front: this is rate-setting arithmetic for UK freelancers and contractors, not tax advice — income tax and National Insurance are out of scope; see the assumptions.</p>",
     howItWorks:
       "<p>Three steps, all transparent:</p>" +
       "<p><strong>Required annual billing</strong> = target annual income + annual business costs. This is the turnover the business must produce so that, after paying its overheads, what's left equals the income you wanted.</p>" +
@@ -306,7 +306,7 @@ const tools = [
     ],
     intro:
       "<p>Almost every growing business spends money to win customers — on ads, content, sales effort, agencies and tools — and earns it back slowly, one invoice at a time. <strong>CAC</strong> (customer acquisition cost) is what it costs you, on average, to win one new customer. <strong>LTV</strong> (customer lifetime value) is the gross profit an average customer generates before they leave. The relationship between the two decides whether growth makes you richer or simply burns cash faster: if you spend more acquiring a customer than they will ever be worth, scaling marketing only deepens the hole.</p>" +
-      "<p>This calculator turns five plain inputs into the four numbers investors and operators actually look at: CAC, LTV, the LTV:CAC ratio, and the CAC payback period — the number of months before an acquired customer has paid back their own acquisition cost. It uses a gross-margin-based LTV (not raw revenue), because a pound of revenue you spend most of delivering is not a pound you can reinvest in growth. It is built for UK small businesses and treats prices as ex-VAT and revenue as a steady monthly figure, with the logic shown in full below so you can sanity-check it rather than just trust it.</p>",
+      "<p>This calculator turns five plain inputs into the four numbers investors and operators actually look at: CAC, LTV, the LTV:CAC ratio, and the CAC payback period — the number of months before an acquired customer has paid back their own acquisition cost. It uses a gross-margin-based LTV (not raw revenue), because a pound of revenue you spend most of delivering is not a pound you can reinvest in growth. Prices are treated as ex-VAT and revenue as a steady monthly figure; each formula is set out below with a worked example.</p>",
     howItWorks:
       "<p>Four formulas, all transparent:</p>" +
       "<p><strong>CAC</strong> = total sales &amp; marketing spend ÷ new customers acquired (over the same period). If no customers were acquired, CAC is undefined and the calculator says so rather than dividing by zero.</p>" +
@@ -324,7 +324,7 @@ const tools = [
       { q: "Why does CAC payback matter if the ratio looks healthy?", a: "The ratio can look great while cash is tied up for a long time. A 6:1 ratio with an 18-month payback can starve a small business of cash long before the lifetime value arrives. Payback months tell you how long your acquisition money is locked up — often the more urgent number for an owner-funded business." },
     ],
     affiliate: [
-      { label: "Track acquisition costs with accounting software", note: "Cloud bookkeeping that helps you separate sales & marketing spend so CAC is based on real numbers.", urlEnv: "AFF_ACCOUNTING_URL" },
+      { label: "Track acquisition costs with accounting software", note: "Separates sales & marketing spend in your books so CAC is based on real figures.", urlEnv: "AFF_ACCOUNTING_URL" },
     ],
     related: ["conversion-rate-revenue-calculator", "roi-calculator", "margin-markup-calculator"],
   },
