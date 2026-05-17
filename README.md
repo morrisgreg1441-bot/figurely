@@ -26,32 +26,38 @@ that is hype. The grounded case is: low cost, low ongoing effort, real but slow 
 ## 🔴 Your irreducible one-time setup (~2–3 hrs, once)
 
 Nothing here can be done by an agent — it needs your identity, money or accounts.
-Everything is driven by GitHub **repository secrets** so no code changes are needed.
+Deployment uses **Cloudflare Pages' Git integration** (Cloudflare builds the repo
+itself) — no API tokens or GitHub secrets needed; site config is set in the
+Cloudflare dashboard.
 
-**Brand chosen: Figurely — domain `figurely.co.uk`.** It's baked in as the default,
-so even before secrets the build is correctly branded; secrets still override.
+**Brand: Figurely — `figurely.co.uk`** (baked in as the default; the Cloudflare
+env vars below just confirm/override it).
 
-1. **Buy `figurely.co.uk`** (~£5/yr). Cloudflare Registrar or Namecheap.
-2. **Create a GitHub repo** (public = free unlimited CI) and push this folder (already
-   a local git repo — see bottom).
-3. **Cloudflare Pages**: create a free account → create a Pages project → connect the
-   GitHub repo. Get a Cloudflare **API token** + **account ID**.
-4. **Add GitHub repo secrets** (Settings → Secrets → Actions) — copy-paste:
-   - `SITE_NAME` = `Figurely`
-   - `SITE_URL` = `https://figurely.co.uk`
-   - `CONTACT_EMAIL` = a mailbox on the domain, e.g. `hello@figurely.co.uk` (AdSense review looks for a contact route)
-   - `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optional `CLOUDFLARE_PROJECT`
-   - `INDEXNOW_KEY` = `e143124b55280ed80f731438a2e284c2` (pre-generated for you)
-   - Later: `ADSENSE_CLIENT` (after AdSense approval), `AFF_ACCOUNTING_URL` (affiliate link)
-5. **Push to `main`** → GitHub Actions builds, tests, runs the quality gate, and deploys
-   to Cloudflare automatically. The site is live.
-6. **Google Search Console**: add the domain, verify (DNS TXT), submit `/sitemap.xml`,
-   request indexing on the ~14 launch pages.
-7. **Bing Webmaster Tools**: add the domain, submit the sitemap.
-8. **AdSense** (do this *after* the site is live and indexed, ~4–8 weeks in — applying
+1. ✅ **Buy `figurely.co.uk`** — done.
+2. ✅ **GitHub repo** (public) + pushed — done.
+3. **Cloudflare Pages**: free account at dash.cloudflare.com → Workers & Pages →
+   Create → Pages → **Connect to Git** → pick the `figurely` repo. Build settings:
+   - Framework preset: **None**
+   - Build command: **`npm run ci`** (build + tests + quality gate — a bad build
+     can't deploy)
+   - Build output directory: **`_site`**
+   - Environment variables (Settings → Environment variables):
+     - `SITE_NAME` = `Figurely`
+     - `SITE_URL` = `https://figurely.co.uk`
+     - `CONTACT_EMAIL` = e.g. `hello@figurely.co.uk` (AdSense looks for a contact route)
+     - later: `ADSENSE_CLIENT` (after AdSense approval), `AFF_ACCOUNTING_URL`
+   - Save & Deploy → it builds and goes live on a `*.pages.dev` URL.
+4. **Point the domain at it**: in the Pages project → Custom domains → add
+   `figurely.co.uk` (and `www`), then update the domain's nameservers/DNS as
+   Cloudflare instructs. Site is then live at `https://figurely.co.uk`.
+5. **Google Search Console**: add the domain, verify (DNS TXT), submit `/sitemap.xml`,
+   request indexing on the launch pages.
+6. **Bing Webmaster Tools**: add the domain, submit the sitemap.
+7. **AdSense** (do this *after* the site is live and indexed, ~4–8 weeks in — applying
    to an unindexed site invites a thin-content rejection): create an account, complete
-   the UK W-8BEN tax form, add `ADSENSE_CLIENT` as a secret, push (ad code then injects
-   automatically — it is intentionally absent until then). In the AdSense dashboard,
+   the UK W-8BEN tax form, then set the `ADSENSE_CLIENT` environment variable in the
+   Cloudflare Pages project and redeploy (ad code then injects automatically — it is
+   intentionally absent until then). In the AdSense dashboard,
    **enable Google's consent management (CMP)** so the EEA/UK consent prompt is shown —
    the privacy policy already in the site references this and AdSense requires it for
    UK/EU traffic. (Optional polish: replace `src/static/og.svg` with a 1200×630 PNG —

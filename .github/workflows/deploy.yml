@@ -1,68 +1,29 @@
-name: build-test-deploy
+name: ci
 
-# Triggers: every push to main, manual runs, and a weekly rebuild so future
-# automated data/content refreshes go live without human action.
+# Validates every push: build + calculator unit tests + the quality gate
+# (thin / duplicate / sitemap-coverage). Deployment is handled separately by
+# Cloudflare Pages' Git integration, which runs `npm run ci` itself — so the
+# quality gate also blocks a bad deploy there. This workflow is the early
+# warning: if it's red, the Cloudflare build will fail too.
+
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: "17 4 * * 1" # Mondays 04:17 UTC
-
-concurrency:
-  group: deploy
-  cancel-in-progress: true
 
 jobs:
-  ship:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-
       - run: npm ci
-
-      - name: Build
-        env:
-          SITE_NAME: ${{ secrets.SITE_NAME }}
-          SITE_URL: ${{ secrets.SITE_URL }}
-          SITE_TAGLINE: ${{ secrets.SITE_TAGLINE }}
-          SITE_DESCRIPTION: ${{ secrets.SITE_DESCRIPTION }}
-          ADSENSE_CLIENT: ${{ secrets.ADSENSE_CLIENT }}
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-          AFF_ACCOUNTING_URL: ${{ secrets.AFF_ACCOUNTING_URL }}
-        run: npm run build
-
-      # Calculator math is verified BEFORE anything can ship.
-      - name: Unit tests (tool math)
+      - run: npm run build
+      - name: Unit tests (calculator math)
         run: npm test
-
-      # Hard gate: thin/duplicate pages fail the job and block the deploy.
-      - name: Quality gate
+      - name: Quality gate (thin / duplicate / sitemap coverage)
         run: npm run quality-gate
-
-      # Serve the IndexNow key file at /<key>.txt (required by the protocol).
-      - name: Write IndexNow key file
-        if: ${{ secrets.INDEXNOW_KEY != '' }}
-        env:
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-        run: printf '%s' "$INDEXNOW_KEY" > "_site/$INDEXNOW_KEY.txt"
-
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy _site --project-name=${{ secrets.CLOUDFLARE_PROJECT || 'toolforge' }} --branch=main
-
-      # Notify search engines of new/updated URLs (Bing/Yandex et al.).
-      - name: IndexNow submit
-        if: ${{ secrets.INDEXNOW_KEY != '' && secrets.SITE_URL != '' }}
-        env:
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-          SITE_URL: ${{ secrets.SITE_URL }}
-        run: node scripts/indexnow.mjs
